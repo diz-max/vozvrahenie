@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>АНО «Возвращение» — Центр реинтеграции ветеранов СВО и их семей</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, sans-serif;
+            background: #edf2f7;
+            color: #0f2b1d;
+            line-height: 1.45;
+            scroll-behavior: smooth;
+        }
+
+        .presentation-wrapper {
+            max-width: 1300px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: #ffffff;
+            border-bottom: 2px solid #e2e8f0;
+            padding: 0.8rem 1.5rem 0 1.5rem;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.7rem 1.2rem;
+            margin: 0 0.1rem;
+            border-radius: 2rem 2rem 0 0;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #2d4a2e;
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: #eef2e6;
+            color: #1a4d1a;
+        }
+
+        .nav-btn.active {
+            background: #1e4620;
+            color: white;
+            box-shadow: 0 -2px 0 #ffffff inset;
+        }
+
+        .section-content {
+            display: none;
+            padding: 2rem 2rem 2.5rem;
+            animation: fade 0.25s ease;
+        }
+
+        .section-content.active-section {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1b4d1f, #3a8c3c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .full-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            background: #eef3ec;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            margin: 0.5rem 0 1rem 0;
+            color: #1a4f1a;
+        }
+
+        .tagline {
+            font-size: 1.15rem;
+            color: #2c5a2c;
+            border-left: 4px solid #3e9f44;
+            padding-left: 1rem;
+            margin: 0.5rem 0 1rem 0;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 1rem 0;
+        }
+
+        .badge {
+            background: #eef2ff;
+            color: #1e4620;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .grid-2, .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.8rem 0;
+        }
+
+        .card {
+            background: #fefefe;
+            border-radius: 1.5rem;
+            padding: 1.3rem 1.5rem;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e4ede4;
+            transition: 0.2s;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a3a1c;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid #3e9f44;
+            padding-left: 0.7rem;
+        }
+
+        .highlight {
+            background: #eff7ea;
+            border-left: 6px solid #2b7a2c;
+            padding: 1rem 1.8rem;
+            border-radius: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            margin: 1.2rem 0;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            border: 1px solid #cfdfcf;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #e2f0e0;
+            font-weight: 700;
+        }
+
+        .roadmap-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .road-item {
+            display: flex;
+            gap: 1rem;
+            background: #fafcf9;
+            border-radius: 1.2rem;
+            padding: 0.8rem 1.2rem;
+            border: 1px solid #d9e8d6;
+        }
+
+        .month {
+            font-weight: 800;
+            background: #1e4620;
+            color: white;
+            padding: 0.2rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            min-width: 85px;
+            text-align: center;
+            height: fit-content;
+        }
+
+        footer {
+            border-top: 1px solid #dde9da;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #3e6b3e;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .btn {
+            background: #1e4620;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: 0.2s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-light {
+            background: #eef3ec;
+            color: #1e4620;
+            border: 1px solid #bddbb8;
+        }
+
+        .btn-light:hover {
+            background: #ddecd8;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2a7840;
+        }
+
+        @media (max-width: 700px) {
+            .section-content { padding: 1.2rem; }
+            .nav-btn { padding: 0.4rem 0.8rem; font-size: 0.8rem;}
+        }
+    </style>
+</head>
+<body>
+<div class="presentation-wrapper">
+    <div class="nav-tabs" id="navTabs">
+        <button class="nav-btn active" data-section="overview">📌 Обзор проекта</button>
+        <button class="nav-btn" data-section="blocks">🧩 7 блоков поддержки</button>
+        <button class="nav-btn" data-section="family">👪 Семья + юрист</button>
+        <button class="nav-btn" data-section="business">💼 Предпринимательство</button>
+        <button class="nav-btn" data-section="media">📘 Журнал + краудфандинг</button>
+        <button class="nav-btn" data-section="finance">💰 Финансы & KPI</button>
+        <button class="nav-btn" data-section="roadmap">🗺️ Дорожная карта</button>
+    </div>
+
+    <!-- РАЗДЕЛ 1: ОБЗОР С ПОЛНЫМ НАЗВАНИЕМ -->
+    <div id="overview" class="section-content active-section">
+        <h1>АНО «Возвращение»</h1>
+        <div class="full-title">
+            🟢 Полное наименование: Автономная некоммерческая организация центр комплексной поддержки, реинтеграции и социального сопровождения участников боевых действий и их семей «Возвращение»
+        </div>
+        <div class="tagline">Центр реинтеграции ветеранов СВО, членов их семей и близких — без медицинской лицензии, с полным циклом социальной, юридической и предпринимательской помощи</div>
+        <div class="badge-container">
+            <span class="badge">✅ Без медлицензии</span>
+            <span class="badge">🚀 Запуск за 8–9 месяцев</span>
+            <span class="badge">🤝 Peer‑support & наставничество</span>
+            <span class="badge">📢 Журнал «Возвращение» + методички</span>
+            <span class="badge">⚖️ Юридический щит</span>
+        </div>
+        <div class="highlight">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;">
+                <div><span class="stat-number">5–7 млн ₽</span><br>CAPEX (стартовые)</div>
+                <div><span class="stat-number">~15 млн ₽</span><br>OPEX / год</div>
+                <div><span class="stat-number">150–200</span><br>ветеранов/год</div>
+                <div><span class="stat-number">≥60%</span><br>трудоустройство/ИП через 6 мес</div>
+            </div>
+        </div>
+        <p style="margin-top: 1rem; font-size: 1.05rem;">Проект создан для устранения разрыва между медицинской реабилитацией и реальной жизнью: помогаем с документами, жильём, выплатами, открытием бизнеса, юридической защитой и адаптацией через сообщество. Работаем по принципу «равный — равному», издаём профильный журнал и тиражируем методики в регионы.</p>
+        <div class="btn-group">
+            <span class="btn-light">🎯 KPI: снижение PCL-5 ≥25%, трудоустройство ≥60%</span>
+            <span class="btn-light">📅 Старт через 8–9 месяцев</span>
+        </div>
+    </div>
+
+    <!-- РАЗДЕЛ 2: 7 БЛОКОВ ПОДДЕРЖКИ -->
+    <div id="blocks" class="section-content">
+        <h2>🧩 Комплексная модель «Возвращение» — 7 ключевых блоков</h2>
+        <div class="grid-2">
+            <div class="card"><h3>1. Peer‑группы + мастерская</h3><p>Офисное пространство 150–180 м²: комнаты для кругов, кухня, мастерская (столярка, 3D-печать, ремонт техники). Встречи взаимопомощи и социализация.</p></div>
+            <div class="card"><h3>2. Адаптивный спорт</h3><p>Договор с городскими спортзалами (пауэрлифтинг, борьба, стрельба из лука). Групповые абонементы, адаптивные тренеры. Без ответственности за травмы — на зале.</p></div>
+            <div class="card"><h3>3. Семейный навигатор</h3><p>Помощь в написании запросов в воинские части, госпитали, прокуратуру; поиск данных о бойце; оформление удостоверений, выплат, льгот.</p></div>
+            <div class="card"><h3>4. Издательский блок</h3><p>Журнал «Возвращение» (печать+PDF, 4 номера/год), методические брошюры для НКО. Регистрация СМИ, открытый доступ.</p></div>
+            <div class="card"><h3>5. Фандрайзинг и сборы</h3><p>Краудфандинг (СберВместе, Планета.ру), регулярные пожертвования «Друг центра», тематические сборы (оборудование, ноутбуки). Прозрачные отчёты.</p></div>
+            <div class="card"><h3>6. Предпринимательский трек</h3><p>Консультации, бизнес-план для соцконтракта (до 350 тыс. ₽), микро-гранты оборудованием, наставничество «ветеран-ветерану в бизнесе».</p></div>
+            <div class="card"><h3>7. Правовой щит — юрпомощь</h3><p>Шаблоны заявлений, чек-листы по льготам, жилью, выплатам. Бесплатные консультации волонтёров-юристов, маршрутизация в Госюрбюро.</p></div>
+        </div>
+        <div class="highlight">⚡ Ключевое отличие: <strong>без медицинской лицензии</strong> — быстрый старт, полный охват социально-бытовых, правовых и карьерных потребностей ветеранов и их семей.</div>
+    </div>
+
+    <!-- РАЗДЕЛ 3: СЕМЬЯ И ЮРИДИЧЕСКАЯ ПОМОЩЬ -->
+    <div id="family" class="section-content">
+        <h2>❤️ Помощь родственникам & Юридический щит</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>✍️ Официальные запросы</h3>
+                <p>Составление заявлений в воинскую часть, прокуратуру, госпиталь, фонд «Защитники Отечества». Помощь в розыске данных о военнослужащем.</p>
+            </div>
+            <div class="card">
+                <h3>📂 Оформление выплат и документов</h3>
+                <p>Удостоверение ветерана БД, пенсия по потере кормильца, страховка при ранении. Сопровождение в МФЦ/соцзащиту.</p>
+            </div>
+            <div class="card">
+                <h3>👪 «Клуб тыла»</h3>
+                <p>Группы поддержки для жён, матерей: психологическая помощь, обмен опытом, снижение тревоги (GAD-7).</p>
+            </div>
+            <div class="card">
+                <h3>⚖️ Юридическая поддержка (бесплатно)</h3>
+                <p>Шаблоны заявлений (более 20 видов), чек-листы по льготам/жилью. Консультации волонтёров-юристов (онлайн/очно). Направление в Госюрбюро для сложных дел.</p>
+            </div>
+        </div>
+        <table>
+            <thead><tr><th>Услуга</th><th>План на 1 год</th></tr></thead>
+            <tbody>
+                <tr><td>Количество обращений семей</td><td>≥80</td></tr>
+                <tr><td>Выдано шаблонов и памяток</td><td>≥150</td></tr>
+                <tr><td>Юридических консультаций (волонтёры+ГЮБ)</td><td>≥35</td></tr>
+                <tr><td>Положительная динамика (решение проблемы)</td><td>≥70%</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- РАЗДЕЛ 4: ПРЕДПРИНИМАТЕЛЬСТВО -->
+    <div id="business" class="section-content">
+        <h2>💼 Предпринимательский трек — «СВОй бизнес»</h2>
+        <p>От идеи до стабильного дохода. Помогаем использовать соцконтракт (до 350 тыс. ₽), выдаём микро-гранты оборудованием и привлекаем наставников из числа ветеранов-предпринимателей.</p>
+        <div class="grid-2">
+            <div class="card"><h3>📋 Консультации и бизнес-план</h3><p>Разбор ниш, финансовая модель, заполнение заявки на соцконтракт. Одобрение в центре занятости.</p></div>
+            <div class="card"><h3>🛠️ Микро-гранты (Фонд первых станков)</h3><p>Швейные машинки, 3D-принтеры, инструменты для столярки, ноутбуки. Целевые сборы + поддержка спонсоров.</p></div>
+            <div class="card"><h3>🎓 Наставничество «ветеран-ветерану»</h3><p>Действующие предприниматели из числа ветеранов БД помогают с клиентами, бухгалтерией, масштабированием 6 месяцев.</p></div>
+            <div class="card"><h3>📈 KPI предпринимательского трека</h3><p>≥15 поданных заявок на соцконтракт, ≥10 зарегистрированных ИП/самозанятых, 5+ микро-грантов в первый год.</p></div>
+        </div>
+        <div class="highlight">🎯 Примеры бизнеса: ремонт техники, столярка, 3D-печать, клининг (супруги), доставка, консалтинг. Поможем каждому!</div>
+    </div>
+
+    <!-- РАЗДЕЛ 5: МЕДИА И КРАУДФАНДИНГ -->
+    <div id="media" class="section-content">
+        <h2>📰 Журнал «Возвращение» + методические материалы</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Печатный и цифровой журнал</h3>
+                <p>4 номера в год, тираж 500–1000 экз. Рубрики: истории ветеранов, юридическая азбука, спорт, клуб тыла, предпринимательство. PDF выкладывается бесплатно.</p>
+                <span class="btn-light">Распространение: фонд «Защитники Отечества», военкоматы, НКО, библиотеки</span>
+            </div>
+            <div class="card">
+                <h3>Методические брошюры</h3>
+                <p>«Как открыть peer-группу», «50 шаблонов запросов для семей», «Адаптивный спорт: договор с залом», «Предпринимательство для ветеранов», «Правовой минимум». Скачивание на сайте, рассылка по регионам.</p>
+            </div>
+        </div>
+        <h3 style="margin-top: 1rem;">📢 Система сборов / краудфандинг</h3>
+        <div class="grid-2">
+            <div class="card"><h3>🔹 Крауд-кампании (Планета.ру / СберВместе)</h3><p>Цели: "Первый номер журнала", "Станок в мастерскую", "Экипировка для адаптивного спорта". План сбора: 300 тыс. ₽/год.</p></div>
+            <div class="card"><h3>🔹 Регулярные пожертвования</h3><p>«Друг центра» — 300/500/1000 ₽/месяц. Постоянный поток ~50 тыс. ₽/мес. Именная благодарность в журнале.</p></div>
+            <div class="card"><h3>🔹 Тематические сборы</h3><p>Ноутбук для мамы, поездка в госпиталь, оплата картриджей. Прозрачные отчёты с чеками и фото.</p></div>
+        </div>
+        <div class="highlight">📌 Прозрачность — публикуем отчёт о каждом сборе, благодарим доноров в журнале и соцсетях.</div>
+    </div>
+
+    <!-- РАЗДЕЛ 6: ФИНАНСЫ И KPI -->
+    <div id="finance" class="section-content">
+        <h2>💰 Финансово-экономическая модель АНО «Возвращение»</h2>
+        <h3>CAPEX (единоразово, 5–7 млн ₽)</h3>
+        <ul style="margin-bottom: 1rem;"><li>Ремонт офиса 150–180 м²: 1,8 млн | Мебель, кухня: 0,7 млн | Оборудование мастерской (станки, 3D): 0,6 млн</li><li>IT+сайт+CRM: 0,8 млн | Первый номер журнала+регистрация СМИ: 0,1 млн</li><li>Резерв: 1,2 млн</li></ul>
+        <h3>OPEX (ежегодные расходы, ~14,8 млн ₽)</h3>
+        <div class="grid-2">
+            <div class="card"><h3>Основные статьи</h3>
+                <ul><li>ФОТ (8–9 сотрудников): 7,2 млн</li><li>Аренда офиса + коммуналка: 1,4 млн</li><li>Спортзалы + тренер: 0,7 млн</li><li>Издательская деятельность: 0,45 млн</li><li>Расходники, мастерская: 0,6 млн</li><li>Юридическая поддержка + связь: 0,5 млн</li></ul>
+            </div>
+            <div class="card"><h3>Источники покрытия</h3>
+                <ul><li>Гранты (ФПГ, региональные): 4–6 млн ₽</li><li>Фонд «Защитники Отечества» (соцсертификаты): 5 млн</li><li>Краудфандинг + пожертвования: 0,9 млн</li><li>Социальные контракты (сопровождение): 2 млн</li><li>Добровольные взносы/спонсоры: 1,5 млн</li></ul>
+            </div>
+        </div>
+        <h3>🎯 Ключевые показатели эффективности</h3>
+        <table>
+            <thead><tr><th>Метрика</th><th>Целевое значение (1 год)</th></tr></thead>
+            <tbody>
+                <tr><td>Снижение PCL-5 (симптомы ПТСР, самооценка)</td><td>≥25% у 60% участников</td></tr>
+                <tr><td>Трудоустройство / открытие ИП</td><td>≥60% через 6 месяцев</td></tr>
+                <tr><td>Удовлетворённость (NPS)</td><td>≥70</td></tr>
+                <tr><td>Количество уникальных ветеранов и членов семей</td><td>≥150 чел (прямая помощь)</td></tr>
+                <tr><td>Методички / журнал распространены в регионах</td><td>≥8 субъектов РФ</td></tr>
+                <tr><td>Собрано внебюджетных средств (крауд, гранты, пожертвования)</td><td>≥600 тыс. ₽</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- РАЗДЕЛ 7: ДОРОЖНАЯ КАРТА -->
+    <div id="roadmap" class="section-content">
+        <h2>🗺️ Дорожная карта — 8–9 месяцев до старта АНО «Возвращение»</h2>
+        <div class="roadmap-list">
+            <div class="road-item"><div class="month">Месяц 1–2</div><div><strong>Регистрация АНО, учредители (с участием ветерана СВО), открытие счёта, поиск офиса.</strong> Подготовка писем поддержки от фонда «Защитники Отечества».</div></div>
+            <div class="road-item"><div class="month">Месяц 2–3</div><div><strong>Заключение долгосрочной аренды (от 11 месяцев).</strong> Договорённости с 2 спортзалами, запуск юридической библиотеки шаблонов.</div></div>
+            <div class="road-item"><div class="month">Месяц 3–5</div><div><strong>Ремонт и зонирование офиса, закупка мебели, IT, мастерской.</strong> Найм руководителя, соцкоординатора, психолога, администратора.</div></div>
+            <div class="road-item"><div class="month">Месяц 5–6</div><div><strong>Обучение первых peer-наставников (модель SIT-REP), регистрация СМИ (журнал), создание первого номера.</strong> Запуск крауд-кампании.</div></div>
+            <div class="road-item"><div class="month">Месяц 6–7</div><div><strong>Мягкий запуск: «чайные четверги», привлечение 20 ветеранов.</strong> Старт юридических консультаций и работы Семейного навигатора.</div></div>
+            <div class="road-item"><div class="month">Месяц 7–9</div><div><strong>Выход на 50+ активных участников, запуск предпринимательского трека, подача заявок на ФПГ и региональные гранты.</strong> Выпуск методических пособий.</div></div>
+            <div class="road-item"><div class="month">Месяц 10–12</div><div><strong>Масштабирование, тиражирование журнала, заключение соглашений с новыми спортзалами, устойчивый фандрайзинг.</strong></div></div>
+        </div>
+        <div class="highlight">📌 После 12 месяцев — выход на стабильную модель софинансирования (гранты, соцзаказ, крауд, пожертвования).</div>
+    </div>
+
+    <footer>
+        <p>© АНО «Возвращение» — полное наименование: Автономная некоммерческая организация центр комплексной поддержки, реинтеграции и социального сопровождения участников боевых действий и их семей «Возвращение».<br>
+        Модель без медицинской лицензии, запуск за 8–9 месяцев. Концепция для грантов ФПГ, Президентского фонда культурных инициатив, региональных конкурсов и фонда «Защитники Отечества». Версия апрель 2026.</p>
+        <div style="margin-top: 1rem;">
+            <button id="exportHtmlBtn" class="btn">📄 Экспорт в HTML (GitHub Pages)</button>
+            <span style="margin-left: 1rem; font-size: 0.75rem;">🚀 7 блоков поддержки | Журнал | Предпринимательство | Юридическая помощь</span>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Переключение вкладок
+    const buttons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.section-content');
+
+    function activateSection(sectionId) {
+        sections.forEach(sec => sec.classList.remove('active-section'));
+        const target = document.getElementById(sectionId);
+        if(target) target.classList.add('active-section');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        const activeBtn = Array.from(buttons).find(btn => btn.dataset.section === sectionId);
+        if(activeBtn) activeBtn.classList.add('active');
+    }
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const section = btn.dataset.section;
+            activateSection(section);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+
+    // Экспорт в .html
+    const exportBtn = document.getElementById('exportHtmlBtn');
+    if(exportBtn) {
+        exportBtn.addEventListener('click', () => {
+            const wrapperClone = document.querySelector('.presentation-wrapper').cloneNode(true);
+            const cloneExport = wrapperClone.querySelector('#exportHtmlBtn');
+            if(cloneExport) cloneExport.remove();
+            const styles = document.querySelector('style').innerHTML;
+            const fullHtml = `<!DOCTYPE html>
+            <html lang="ru">
+            <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>АНО Возвращение — презентация проекта</title><style>${styles}</style></head>
+            <body style="background:#edf2f7; padding:1.5rem;">${wrapperClone.outerHTML}<script>
+            (function(){
+                const btns = document.querySelectorAll('.nav-btn');
+                const sections = document.querySelectorAll('.section-content');
+                function activate(sectionId){
+                    sections.forEach(s=>s.classList.remove('active-section'));
+                    document.getElementById(sectionId)?.classList.add('active-section');
+                    btns.forEach(b=>b.classList.remove('active'));
+                    const active = Array.from(btns).find(b=>b.dataset.section === sectionId);
+                    if(active) active.classList.add('active');
+                }
+                btns.forEach(b=>b.addEventListener('click',()=>{ activate(b.dataset.section); window.scrollTo({top:0,behavior:'smooth'}); }));
+            })();
+            <\/script>
+            </body>
+            </html>`;
+            const blob = new Blob([fullHtml], {type: 'text/html'});
+            const a = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            a.href = url;
+            a.download = 'ANO_Vozvrashchenie_presentation.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+    }
+</script>
+</body>
+</html>
